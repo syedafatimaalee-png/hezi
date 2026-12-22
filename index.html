@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, Ghonchu</title>
+<meta name="claude:search" content="A birthday countdown page with a sweet note, a teddy bear and a cake with a candle you can blow out. Minimal design on a warm brown background with gentle animations.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--bg:#834333;--cream:#fff1e0;--pink:#ffb7b2;--fur:#d9a066;--dark:#3d1d16;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--cream);font-family:Quicksand,system-ui,sans-serif;text-align:center;padding:32px 16px;overflow-x:hidden}
+main{max-width:520px;margin:auto}
+h1{font:700 clamp(2.6rem,11vw,4rem)/1.1 "Dancing Script",cursive}
+.sub{margin-top:6px;font-weight:500}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:28px 0}
+.timer div{border:1.5px dashed var(--pink);border-radius:16px;padding:12px 0;font-size:.8rem}
+.timer b{display:block;font-size:clamp(1.6rem,8vw,2.4rem);font-variant-numeric:tabular-nums}
+svg{width:100%;max-width:340px;height:auto}
+.bear{animation:bob 3s ease-in-out infinite}
+.flame{transform-box:fill-box;transform-origin:bottom;animation:flicker .5s ease-in-out infinite alternate;transition:opacity .4s}
+.out .flame{opacity:0}
+button{font:700 1rem Quicksand,sans-serif;background:var(--cream);color:var(--bg);border:0;border-radius:99px;padding:12px 24px;margin-top:8px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.note{font:700 1.45rem/1.55 "Dancing Script",cursive;margin:32px auto 0;max-width:420px}
+.heart{position:fixed;bottom:-30px;color:var(--pink);pointer-events:none;animation:rise 4s linear forwards}
+main{position:relative;z-index:1}
+.spark{position:fixed;z-index:0;pointer-events:none;color:#ffe3b0;text-shadow:0 0 8px #ffd36b;opacity:.2;animation:twinkle 3s ease-in-out infinite}
+.balloon{position:fixed;z-index:0;top:100%;width:34px;height:42px;border-radius:50%;opacity:.45;pointer-events:none;animation:float linear infinite}
+.balloon::after{content:"";position:absolute;top:100%;left:50%;width:1px;height:45px;background:var(--cream)}
+@keyframes float{50%{translate:20px -65vh;rotate:6deg}to{translate:0 -130vh}}
+main>*:not(br){animation:appear .9s ease-out backwards}
+main>.sub{animation-delay:.2s}main>.timer{animation-delay:.4s}main>svg{animation-delay:.6s}main>button{animation-delay:.8s}main>.note{animation-delay:1s}
+@keyframes appear{from{opacity:0;translate:0 30px}}
+main>h1{animation:appear .9s ease-out backwards,sway 4s 1s ease-in-out infinite}
+@keyframes sway{50%{rotate:-2deg;scale:1.05;text-shadow:0 0 18px var(--pink)}}
+.timer div{animation:pulse 2s ease-in-out infinite}
+.timer div:nth-child(2){animation-delay:.2s}.timer div:nth-child(3){animation-delay:.4s}.timer div:nth-child(4){animation-delay:.6s}
+@keyframes pulse{50%{scale:1.06}}
+.bear>path,.bear>circle:last-child{transform-box:fill-box;transform-origin:center;animation:pulse 1.2s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.9;transform:scale(1.3) rotate(20deg)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes flicker{to{transform:scale(.85,1.15) rotate(4deg)}}
+@keyframes rise{to{transform:translateY(-110vh);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important}.heart,.balloon{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Heyzii’s Birthday</h1>
+  <p class="sub" id="sub">Counting down for dearest Ghonchu</p>
+
+  <div class="timer" id="timer">
+    <div><b id="d">0</b>days</div><div><b id="h">0</b>hours</div>
+    <div><b id="m">0</b>minutes</div><div><b id="s">0</b>seconds</div>
+  </div>
+
+  <svg viewBox="0 0 340 220" role="img" aria-label="A teddy bear next to a birthday cake">
+    <g class="bear" fill="#efc69b">
+      <circle cx="43" cy="52" r="23"/><circle cx="137" cy="52" r="23"/>
+      <circle cx="43" cy="52" r="12" fill="var(--pink)"/><circle cx="137" cy="52" r="12" fill="var(--pink)"/>
+      <ellipse cx="90" cy="171" rx="42" ry="36"/>
+      <ellipse cx="60" cy="198" rx="22" ry="17"/><ellipse cx="120" cy="198" rx="22" ry="17"/>
+      <g fill="var(--cream)"><ellipse cx="60" cy="200" rx="11" ry="9"/><ellipse cx="120" cy="200" rx="11" ry="9"/></g>
+      <ellipse cx="90" cy="98" rx="64" ry="55"/>
+      <ellipse cx="90" cy="118" rx="24" ry="18" fill="var(--cream)"/>
+      <g fill="var(--dark)"><ellipse cx="64" cy="103" rx="7" ry="9"/><ellipse cx="116" cy="103" rx="7" ry="9"/><ellipse cx="90" cy="111" rx="7" ry="4.5"/></g>
+      <g fill="#fff"><circle cx="66.5" cy="99" r="3"/><circle cx="118.5" cy="99" r="3"/></g>
+      <g fill="#ff8f91" opacity=".55"><ellipse cx="46" cy="119" rx="11" ry="7"/><ellipse cx="134" cy="119" rx="11" ry="7"/></g>
+      <path d="M81 121q4.5 6 9 0q4.5 6 9 0" fill="none" stroke="var(--dark)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M90 188C45 163 66 138 90 155C114 138 135 163 90 188Z" fill="#ff8f91"/>
+      <ellipse cx="58" cy="166" rx="16" ry="11" transform="rotate(25 58 166)"/><ellipse cx="122" cy="166" rx="16" ry="11" transform="rotate(-25 122 166)"/>
+      <path d="M128 70L105 56v26zM128 70l23-14v26z" fill="var(--pink)" stroke="var(--pink)" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="128" cy="70" r="7" fill="#ff8f91"/>
+    </g>
+    <rect x="195" y="155" width="125" height="55" rx="8" fill="var(--pink)"/>
+    <rect x="212" y="110" width="91" height="45" rx="8" fill="var(--cream)"/>
+    <path d="M195 170q10 16 21 0t21 0t21 0t21 0t21 0t20 0v-10q0-5-8-5H203q-8 0-8 8z" fill="var(--cream)"/>
+    <rect x="253" y="80" width="9" height="30" rx="3" fill="var(--pink)"/>
+    <path class="flame" d="M257.500 56q12 15 0 22q-12-7 0-22z" fill="#ffd36b"/>
+    <rect x="185" y="208" width="145" height="6" rx="3" fill="var(--cream)"/>
+  </svg>
+  <br>
+  <button id="blow">Blow out the candle</button>
+  <audio id="song" src="song.mp3" loop autoplay preload="auto"></audio>
+
+  <p class="note">Can’t wait for the day. Happy Birthday in advance, Ghonchu! ♡</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const start = new Date(2027, 0, 2), end = new Date(2027, 0, 3);
+
+function tick(){
+  const now = new Date(), left = Math.max(0, start - now);
+  $('d').textContent = Math.floor(left / 864e5);
+  $('h').textContent = Math.floor(left / 36e5) % 24;
+  $('m').textContent = Math.floor(left / 6e4) % 60;
+  $('s').textContent = Math.floor(left / 1e3) % 60;
+  if (left === 0) {
+    $('timer').hidden = true; $('timer').style.display = 'none';
+    $('title').textContent = 'Happy Birthday, Ghonchu!';
+    $('sub').textContent = now < end ? 'Today is all yours, Heyzii' : 'Hope your 2 January 2027 was wonderful';
+  }
+}
+tick(); setInterval(tick, 1000);
+
+function hearts(n){
+  for (let i = 0; i < n; i++) {
+    const h = document.createElement('span');
+    h.className = 'heart'; h.textContent = '♥';
+    h.style.left = Math.random() * 95 + 'vw';
+    h.style.fontSize = 12 + Math.random() * 18 + 'px';
+    h.style.animationDelay = Math.random() * 1.5 + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+  }
+}
+const tease = document.createElement('p');
+tease.setAttribute('aria-live', 'polite');
+tease.style.cssText = 'margin-top:12px;font-weight:700;color:var(--pink)';
+$('blow').after(tease);
+
+$('blow').onclick = () => {
+  if (new Date() < start) {
+    tease.textContent = 'Ohho, not now! You’ve to wait for the day 😜';
+    $('blow').animate([{translate:'0'},{translate:'-10px'},{translate:'10px'},{translate:'0'}], {duration:300, iterations:2});
+    return;
+  }
+  tease.textContent = '';
+  const out = document.body.classList.toggle('out');
+  $('blow').textContent = out ? 'Light it again' : 'Blow out the candle';
+  if (out) hearts(30);
+};
+const song = $('song');
+// Play as soon as the page opens; if the browser blocks it, the first tap or key press starts it
+const events = ['click', 'touchend', 'keydown'];
+function startSong(){
+  song.play().then(() => events.forEach(e => document.removeEventListener(e, startSong))).catch(() => {});
+}
+events.forEach(e => document.addEventListener(e, startSong));
+startSong();
+// Floating balloons
+for (let i = 0; i < 8; i++) {
+  const b = document.createElement('span');
+  b.className = 'balloon';
+  b.setAttribute('aria-hidden', 'true');
+  b.style.left = i * 12 + Math.random() * 6 + 'vw';
+  b.style.background = ['#ffb7b2', '#ffd36b', '#fff1e0', '#ff8f91'][i % 4];
+  b.style.animationDuration = 11 + Math.random() * 8 + 's';
+  b.style.animationDelay = -Math.random() * 15 + 's';
+  document.body.appendChild(b);
+}
+// A steady trickle of hearts
+setInterval(() => { if (!document.hidden) hearts(2); }, 2500);
+for (let i = 0; i < 35; i++) {
+  const s = document.createElement('span');
+  s.className = 'spark';
+  s.setAttribute('aria-hidden', 'true');
+  s.textContent = i % 3 ? '✦' : '✧';
+  s.style.left = Math.random() * 96 + 'vw';
+  s.style.top = Math.random() * 96 + 'vh';
+  s.style.fontSize = 8 + Math.random() * 14 + 'px';
+  s.style.animationDelay = -Math.random() * 3 + 's';
+  document.body.appendChild(s);
+}
+hearts(10);
+</script>
+</body>
+</html>
